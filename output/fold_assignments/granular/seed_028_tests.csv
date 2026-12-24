@@ -1,0 +1,7 @@
+feature_set,test,difference,bootstrap_se,p_value,draws,fold_seed
+base,LB(b7n) > LB(b6n),0.009827481654104242,0.08873996422637352,0.424,999,28
+base,LB(b7n) > LB(b8n),0.1069998166796402,0.10523277620740011,0.155,999,28
+base,LB(b7n) exceeds both neighbors (IUT),,,0.424,999,28
+econ,LB(b7n) > LB(b6n),0.0392740735606788,0.08690351876488038,0.299,999,28
+econ,LB(b7n) > LB(b8n),0.13332141886661564,0.10470899919523753,0.104,999,28
+econ,LB(b7n) exceeds both neighbors (IUT),,,0.299,999,28

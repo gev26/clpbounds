@@ -1,0 +1,7 @@
+# restricted input data: never commit
+data/*.dta
+
+__pycache__/
+*.pyc
+output_smoke/
+.DS_Store

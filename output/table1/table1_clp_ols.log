@@ -1,0 +1,61 @@
+###############################################################################
+# Script     : table1_clp_ols.py
+# Started    : 2026-12-25 02:33:08
+# Command    : table1_clp_ols.py
+# Data dir   : data
+# Output dir : output/table1
+# Python 3.13.5 | numpy 2.4.3 | pandas 3.0.1 | scipy 1.17.1 | scikit-learn 1.8.0 | statsmodels 0.14.6
+###############################################################################
+
+[JF DATA]  Loading policy rules from data/PolicyRules.dta
+  Policy rules: 60 rows, years 1996-2000, sizes 1-12
+[JF DATA]  Loading data/JF.dta
+  Loaded: 129,681 rows x 225 columns
+  After filter Q1-Q7 & kidcount not missing: 97,482 rows
+  After merge with policy rules: 97,482 rows
+  After keeping 1 month/quarter: 32,494 person-quarters
+  Included (consistent welfare status): 29,662  Excluded (mixed): 2,832  P(included) = 0.913
+  Fitting propensity-score logit on 4,642 persons (60 variables)
+  pscorewt range: [1.2301, 4.2934]
+
+  Final sample: 29,662 person-quarters from 4,641 persons
+  Jobs First: 14,878 person-quarters   AFDC: 14,784 person-quarters
+  Person-quarters per granular state:
+    Row  0 (0n  ):  3,910
+    Row  9 (0p  ): 11,942
+    Row  1 (b1n ):    474
+    Row  2 (b2n ):    461
+    Row  3 (b3n ):    548
+    Row  4 (b4n ):    733
+    Row  5 (b5n ):    834
+    Row  6 (b6n ):    714
+    Row 10 (b6p ):    173
+    Row  7 (b7n ):    630
+    Row 11 (b7p ):    128
+    Row  8 (b8n ):  1,129
+    Row 12 (b8p ):    169
+    Reference (b1p..b5p):  7,817
+  IPW-weighted granular state shares:
+    JF    (N=14,878):  0n=0.1278  0p=0.3587  b1n=0.0160  b2n=0.0131  b3n=0.0113  b4n=0.0164  b5n=0.0213  b6n=0.0196  b6p=0.0089  b7n=0.0165  b7p=0.0064  b8n=0.0333  b8p=0.0076
+    AFDC  (N=14,784):  0n=0.1353  0p=0.4490  b1n=0.0161  b2n=0.0176  b3n=0.0254  b4n=0.0326  b5n=0.0346  b6n=0.0283  b7n=0.0258  b8n=0.0423
+
+    Extended covariates: 28 base + 227 constructed = 255
+Table 1: flow-only 5 x 9 program, full-sample OLS on 28 covariates; 29,662 woman-quarters, 4,641 women; 200 multiplier draws, seed 42
+    target  lb_raw  ub_raw  ci_lo_raw  ci_hi_raw  n_vertices_lb  n_vertices_ub
+pi(0n->1r)  0.1492  0.5807     0.0529     0.8883         2.0000         8.0000
+pi(0r->0n)  0.0307  0.1607     0.0117     0.2377         2.0000         8.0000
+pi(2n->1r)  0.2883  0.8942     0.1795     1.2999         2.0000         8.0000
+pi(0r->2n)  0.0030  0.1330    -0.0083     0.2066         2.0000         8.0000
+pi(0r->1r) -0.0000  0.1300    -0.0000     0.2028         1.0000        16.0000
+pi(0r->1n) -0.0015  0.1285    -0.0104     0.2023         2.0000         8.0000
+pi(1n->1r)  0.3716  0.8335     0.2955     1.1477         2.0000         8.0000
+pi(0r->2u)  0.0324  0.1624     0.0230     0.2360         2.0000         8.0000
+pi(2u->1r)  0.0542  6.5287    -0.1116    10.3933         2.0000         8.0000
+       TUW  0.1605  0.1605     0.0919     0.2346         1.0000         1.0000
+    TUWelf  0.2651  0.4282     0.2019     0.5426         8.0000         2.0000
+   Exit 0r  0.0321  0.1622     0.0075     0.2373         8.0000         2.0000
+  wrote output/table1/table1_results.csv
+  wrote output/table1/table1.tex
+###############################################################################
+# Finished   : 2026-12-25 02:33:12  (runtime 0.1 min)
+###############################################################################

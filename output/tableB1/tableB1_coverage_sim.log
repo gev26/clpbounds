@@ -1,0 +1,73 @@
+###############################################################################
+# Script     : tableB1_coverage_sim.py
+# Started    : 2026-12-25 02:33:33
+# Command    : tableB1_coverage_sim.py --workers 5
+# Data dir   : data
+# Output dir : output/tableB1
+# Python 3.13.5 | numpy 2.4.3 | pandas 3.0.1 | scipy 1.17.1 | scikit-learn 1.8.0 | statsmodels 0.14.6
+###############################################################################
+1000 replications, 200 multiplier draws, 51 fold assignment(s) per replication of the LASSO arm, 5 process(es).
+
+[JF DATA]  Loading policy rules from data/PolicyRules.dta
+  Policy rules: 60 rows, years 1996-2000, sizes 1-12
+[JF DATA]  Loading data/JF.dta
+  Loaded: 129,681 rows x 225 columns
+  After filter Q1-Q7 & kidcount not missing: 97,482 rows
+  After merge with policy rules: 97,482 rows
+  After keeping 1 month/quarter: 32,494 person-quarters
+  Included (consistent welfare status): 29,662  Excluded (mixed): 2,832  P(included) = 0.913
+  Fitting propensity-score logit on 4,642 persons (60 variables)
+  pscorewt range: [1.2301, 4.2934]
+
+  Final sample: 29,662 person-quarters from 4,641 persons
+  Jobs First: 14,878 person-quarters   AFDC: 14,784 person-quarters
+  Person-quarters per granular state:
+    Row  0 (0n  ):  3,910
+    Row  9 (0p  ): 11,942
+    Row  1 (b1n ):    474
+    Row  2 (b2n ):    461
+    Row  3 (b3n ):    548
+    Row  4 (b4n ):    733
+    Row  5 (b5n ):    834
+    Row  6 (b6n ):    714
+    Row 10 (b6p ):    173
+    Row  7 (b7n ):    630
+    Row 11 (b7p ):    128
+    Row  8 (b8n ):  1,129
+    Row 12 (b8p ):    169
+    Reference (b1p..b5p):  7,817
+  IPW-weighted granular state shares:
+    JF    (N=14,878):  0n=0.1278  0p=0.3587  b1n=0.0160  b2n=0.0131  b3n=0.0113  b4n=0.0164  b5n=0.0213  b6n=0.0196  b6p=0.0089  b7n=0.0165  b7p=0.0064  b8n=0.0333  b8p=0.0076
+    AFDC  (N=14,784):  0n=0.1353  0p=0.4490  b1n=0.0161  b2n=0.0176  b3n=0.0254  b4n=0.0326  b5n=0.0346  b6n=0.0283  b7n=0.0258  b8n=0.0423
+
+Calibration: 4641 women, 29662 quarters, share assigned to Jobs First 0.499246, Markov persistence parameter 0.632505; 27620 woman-quarter source capacities scaled.
+Dual vertices by direction: [('b(0n,1r)+', 9), ('b(0n,1r)-', 2), ('b(0r,0n)+', 9), ('b(0r,0n)-', 2), ('b(2n,1r)+', 9), ('b(2n,1r)-', 2), ('b(0r,2n)+', 9), ('b(0r,2n)-', 2), ('b(0r,1r)+', 16), ('b(0r,1r)-', 2), ('b(0r,1n)+', 9), ('b(0r,1n)-', 2), ('b(1n,1r)+', 9), ('b(1n,1r)-', 2), ('b(0r,2u)+', 9), ('b(0r,2u)-', 2), ('b(2u,1r)+', 9), ('b(2u,1r)-', 2), ('TUW+', 1), ('TUW-', 1), ('TUWelf+', 3), ('TUWelf-', 8), ('Exit+', 3), ('Exit-', 8)]
+  lasso: 8/40 blocks, elapsed 670s
+  lasso: 16/40 blocks, elapsed 1278s
+  lasso: 24/40 blocks, elapsed 1602s
+  lasso: 32/40 blocks, elapsed 2276s
+  oracle: 8/40 blocks, elapsed 2597s
+  oracle: 16/40 blocks, elapsed 2601s
+  oracle: 24/40 blocks, elapsed 2604s
+  oracle: 32/40 blocks, elapsed 2606s
+  oracle: 40/40 blocks, elapsed 2608s
+  lasso: 40/40 blocks, elapsed 2634s
+   target  truth_lb  truth_ub  lasso_bias_lb  lasso_bias_ub  lasso_cov_lb  lasso_cov_ub  lasso_cov_set  lasso_cov_set_wilson_lo  lasso_cov_set_wilson_hi  oracle_cov_set  oracle_cov_set_wilson_lo  oracle_cov_set_wilson_hi
+pi(0n,1r)     0.135     0.436         -0.064          0.108         1.000           1.0          1.000                    0.996                    1.000           0.933                     0.916                     0.947
+pi(1n,1r)     0.408     0.669         -0.012          0.157         0.984           1.0          0.984                    0.974                    0.990           0.930                     0.912                     0.944
+pi(2n,1r)     0.304     0.543         -0.043          0.152         0.998           1.0          0.998                    0.993                    0.999           0.933                     0.916                     0.947
+pi(0r,0n)     0.018     0.109         -0.019          0.033         1.000           1.0          1.000                    0.996                    1.000           0.949                     0.934                     0.961
+pi(0r,1n)     0.003     0.077         -0.004          0.044         1.000           1.0          1.000                    0.996                    1.000           0.950                     0.935                     0.962
+pi(0r,2n)     0.009     0.060         -0.009          0.032         1.000           1.0          1.000                    0.996                    1.000           0.940                     0.924                     0.953
+pi(0r,1r)     0.007     0.138         -0.007          0.034         1.000           1.0          1.000                    0.996                    1.000           0.945                     0.929                     0.958
+pi(0r,2u)     0.042     0.051         -0.002          0.010         0.994           1.0          0.994                    0.987                    0.997           0.964                     0.951                     0.974
+pi(2u,1r)     0.068     0.529         -0.080          0.489         0.999           1.0          0.999                    0.994                    1.000           0.957                     0.943                     0.968
+      TUW     0.178     0.178         -0.000         -0.000         1.000           1.0          1.000                    0.996                    1.000           0.938                     0.921                     0.951
+   TUWelf     0.277     0.437         -0.040          0.013         1.000           1.0          1.000                    0.996                    1.000           0.936                     0.919                     0.950
+     Exit     0.029     0.159         -0.033          0.010         1.000           1.0          1.000                    0.996                    1.000           0.951                     0.936                     0.963
+Rows whose Wilson interval for set coverage lies entirely below 0.95: [('oracle', 'b(0n,1r)'), ('oracle', 'b(1n,1r)'), ('oracle', 'b(2n,1r)'), ('oracle', 'TUWelf')]
+  wrote output/tableB1/tableB1_results.csv
+  wrote output/tableB1/tableB1.tex
+###############################################################################
+# Finished   : 2026-12-25 03:17:29  (runtime 43.9 min)
+###############################################################################

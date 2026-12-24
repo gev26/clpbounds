@@ -1,0 +1,88 @@
+###############################################################################
+# Script     : table4_B4_welfare.py
+# Started    : 2026-12-25 02:37:24
+# Command    : table4_B4_welfare.py
+# Data dir   : data
+# Output dir : output/table4_B4
+# Python 3.13.5 | numpy 2.4.3 | pandas 3.0.1 | scipy 1.17.1 | scikit-learn 1.8.0 | statsmodels 0.14.6
+###############################################################################
+
+[JF DATA]  Loading policy rules from data/PolicyRules.dta
+  Policy rules: 60 rows, years 1996-2000, sizes 1-12
+[JF DATA]  Loading data/JF.dta
+  Loaded: 129,681 rows x 225 columns
+  After filter Q1-Q7 & kidcount not missing: 97,482 rows
+  After merge with policy rules: 97,482 rows
+  After keeping 1 month/quarter: 32,494 person-quarters
+  Included (consistent welfare status): 29,662  Excluded (mixed): 2,832  P(included) = 0.913
+  Fitting propensity-score logit on 4,642 persons (60 variables)
+  pscorewt range: [1.2301, 4.2934]
+
+  Final sample: 29,662 person-quarters from 4,641 persons
+  Jobs First: 14,878 person-quarters   AFDC: 14,784 person-quarters
+  Person-quarters per granular state:
+    Row  0 (0n  ):  3,910
+    Row  9 (0p  ): 11,942
+    Row  1 (b1n ):    474
+    Row  2 (b2n ):    461
+    Row  3 (b3n ):    548
+    Row  4 (b4n ):    733
+    Row  5 (b5n ):    834
+    Row  6 (b6n ):    714
+    Row 10 (b6p ):    173
+    Row  7 (b7n ):    630
+    Row 11 (b7p ):    128
+    Row  8 (b8n ):  1,129
+    Row 12 (b8p ):    169
+    Reference (b1p..b5p):  7,817
+  IPW-weighted granular state shares:
+    JF    (N=14,878):  0n=0.1278  0p=0.3587  b1n=0.0160  b2n=0.0131  b3n=0.0113  b4n=0.0164  b5n=0.0213  b6n=0.0196  b6p=0.0089  b7n=0.0165  b7p=0.0064  b8n=0.0333  b8p=0.0076
+    AFDC  (N=14,784):  0n=0.1353  0p=0.4490  b1n=0.0161  b2n=0.0176  b3n=0.0254  b4n=0.0326  b5n=0.0346  b6n=0.0283  b7n=0.0258  b8n=0.0423
+
+    Extended covariates: 28 base + 227 constructed = 255
+Mean monthly poverty line 1275.56, mean maximum grant 514.52; grant by size {2: 443.0, 3: 543.0, 4: 639.0, 5: 731.0}
+
+Monetary bounds, 51 fold assignments; completed matrices: {'coarse': '10x14', 'spec2': '13x17', 'spec8': '31x51', 'spec7': '27x69'}
+  spec          target         column  lb_raw  ub_raw  ci_lo_raw  ci_hi_raw
+coarse Coarse 2n -> 1r  No covariates  -85.23  -23.39     -95.44     -10.06
+coarse Coarse 1n -> 1r  No covariates   12.14   30.81       8.42      40.31
+ spec8    beta(b6n,1r)  No covariates  -11.45   -3.45     -12.98      -1.48
+ spec8    beta(b7n,1r)  No covariates  -16.68   -5.94     -19.12      -2.50
+ spec8    beta(b8n,1r)  No covariates  -57.11  -11.82     -65.38      -0.81
+ spec8 Coarse 2n -> 1r  No covariates  -85.23  -21.20     -95.22      -7.13
+ spec8    beta(b1n,1r)  No covariates    0.00   14.14       0.00      16.37
+ spec8    beta(b2n,1r)  No covariates    2.69   10.77       0.39      12.39
+ spec8    beta(b3n,1r)  No covariates    4.94    8.95       3.37      10.16
+ spec8    beta(b4n,1r)  No covariates    1.73    3.50       1.13       3.94
+ spec8    beta(b5n,1r)  No covariates   -5.17   -1.97      -5.71      -1.14
+ spec8 Coarse 1n -> 1r  No covariates    4.18   35.40       0.50      38.86
+coarse Coarse 2n -> 1r     LASSO core  -48.72  -23.34     -65.97     -10.00
+coarse Coarse 1n -> 1r     LASSO core   12.14   22.82       8.42      29.02
+ spec8    beta(b6n,1r)     LASSO core   -9.45   -3.45     -12.82      -1.48
+ spec8    beta(b7n,1r)     LASSO core  -14.70   -5.92     -18.90      -2.47
+ spec8    beta(b8n,1r)     LASSO core  -30.53  -11.16     -47.58      -0.41
+ spec8 Coarse 2n -> 1r     LASSO core  -48.57  -20.49     -67.45      -6.78
+ spec8    beta(b1n,1r)     LASSO core   -1.36   13.91      -3.94      18.70
+ spec8    beta(b2n,1r)     LASSO core    2.69   10.52       0.39      13.74
+ spec8    beta(b3n,1r)     LASSO core    4.87    8.89       3.29      10.87
+ spec8    beta(b4n,1r)     LASSO core    1.73    3.45       1.13       4.17
+ spec8    beta(b5n,1r)     LASSO core   -4.84   -1.97      -6.14      -1.14
+ spec8 Coarse 1n -> 1r     LASSO core    2.77   30.87      -2.36      39.05
+coarse Coarse 2n -> 1r LASSO expanded  -50.00  -23.39     -66.01     -10.06
+coarse Coarse 1n -> 1r LASSO expanded   12.14   22.54       8.42      28.45
+ spec8    beta(b6n,1r) LASSO expanded   -9.78   -3.45     -13.18      -1.48
+ spec8    beta(b7n,1r) LASSO expanded  -13.67   -5.94     -18.84      -2.50
+ spec8    beta(b8n,1r) LASSO expanded  -33.00  -11.82     -49.82      -0.81
+ spec8 Coarse 2n -> 1r LASSO expanded  -51.55  -21.20     -69.79      -7.13
+ spec8    beta(b1n,1r) LASSO expanded   -0.98   14.25      -3.56      20.38
+ spec8    beta(b2n,1r) LASSO expanded    2.69   10.74       0.39      14.58
+ spec8    beta(b3n,1r) LASSO expanded    4.94    8.96       3.37      11.40
+ spec8    beta(b4n,1r) LASSO expanded    1.73    3.45       1.13       4.30
+ spec8    beta(b5n,1r) LASSO expanded   -4.73   -1.97      -6.24      -1.14
+ spec8 Coarse 1n -> 1r LASSO expanded    3.69   31.48      -1.58      41.00
+  wrote output/table4_B4/table4_B4_results.csv
+  wrote output/table4_B4/table4.tex
+  wrote output/table4_B4/tableB4.tex
+###############################################################################
+# Finished   : 2026-12-25 02:37:26  (runtime 0.0 min)
+###############################################################################

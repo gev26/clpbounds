@@ -1,0 +1,49 @@
+\begin{table}[p]
+\centering
+\caption{\textsc{Pointwise and uniform confidence bands for opt-in lower bounds in Jobs First}}
+\label{tab:uniform_bands}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\toprule
+ & \multicolumn{3}{c}{Core LASSO} & \multicolumn{3}{c}{Expanded LASSO} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Symbol & Lower bound (SE) & Pointwise & Uniform & Lower bound (SE) & Pointwise & Uniform \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A. Estimated lower bounds and 95 percent confidence bands}} \\
+\addlinespace[0.25em]
+$\pi_{b_{6}n,1r}$ & 0.301 (0.080) & $[0.145,\,0.457]$ & $[0.045,\,0.557]$ & 0.301 (0.080) & $[0.145,\,0.457]$ & $[0.045,\,0.557]$ \\
+\addlinespace[0.55em]
+$\pi_{b_{7}n,1r}$ & 0.355 (0.077) & $[0.205,\,0.505]$ & $[0.108,\,0.602]$ & 0.356 (0.077) & $[0.207,\,0.505]$ & $[0.109,\,0.603]$ \\
+\addlinespace[0.55em]
+$\pi_{b_{8}n,1r}$ & 0.195 (0.098) & $[0.001,\,0.389]$ & $[0.000,\,0.510]$ & 0.207 (0.098) & $[0.017,\,0.397]$ & $[0.000,\,0.521]$ \\
+\addlinespace[0.5em]
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B. Tests for a local peak in the opt-in lower bound at bin 7}} \\
+\addlinespace[0.25em]
+Contrast & Estimate (SE) & \multicolumn{2}{c}{One-sided $p$-value} & Estimate (SE) & \multicolumn{2}{c}{One-sided $p$-value} \\
+\addlinespace[0.55em]
+$\Delta_{76}$ & 0.055 (0.087) & \multicolumn{2}{c}{0.498} & 0.055 (0.086) & \multicolumn{2}{c}{0.492} \\
+\addlinespace[0.55em]
+$\Delta_{78}$ & 0.156 (0.105) & \multicolumn{2}{c}{0.146} & 0.149 (0.105) & \multicolumn{2}{c}{0.172} \\
+\addlinespace[0.55em]
+Joint peak test & \multicolumn{3}{c}{Intersection--union $p=0.498$} & \multicolumn{3}{c}{Intersection--union $p=0.492$} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} State labels follow \citet{KT}. Panel~A reports lower bounds on the probability of entering assistance under Jobs First, conditional on the woman's earnings category off assistance under AFDC, in the completed $31\times51$ design (Table~\ref{tab:granular-lasso-bounds}; Specification~8, Panel~H of Table~\ref{tab:pi_bounds_modeD}). The $1n$ and $2n$ rows of that table pool the five positive-earnings bins at or below the poverty cutoff and the three bins above it; this table prints the three bins above the cutoff, and the bands for all ten transitions are in the replication package. The LASSO first stage uses 28 core or 255 expanded covariates and five-fold cross-fitting by woman. Dual vertices are selected at fitted moments projected onto the feasible cone of the completed program and are evaluated at the original signals of all 29,662 quarters; across fold assignments, the median number of quarters whose fit lies outside the cone is $19{,}287$ with core and $14{,}777$ with expanded covariates. All ratios use the observed Horvitz--Thompson source share. For each assignment of the women to five folds, inference uses 999 exponential multiplier draws: each draw assigns one $\operatorname{Exp}(1)$ weight to each woman and applies it to all her quarters, endpoints and covariate sets, reweighting the score means and the source shares jointly and holding the selected vertices and the propensity weights fixed; the standard error is the standard deviation of the bootstrap estimates, the pointwise critical value is the 95th percentile of the absolute standardized deviation of the endpoint, and the uniform critical value is the 95th percentile of the maximum absolute standardized deviation across all 40 endpoints (ten transitions, two endpoints, two covariate sets). Each estimate is the median over $51$ random assignments; its standard error and bands add the variation of the estimate across assignments to the bootstrap variance, adapting the median method of \citet{chernozhukov2016double}. The median uniform critical value is 3.201 (range 3.103 to 3.280). Estimates and band limits are clipped to $[0,1]$ after inference. In Panel~B, $L_j$ denotes the lower bound on $\pi_{b_{j}n,1r}$ and $\Delta_{7j}=L_7-L_j$ for $j\in\{6,8\}$. Each one-sided test has null $\Delta_{7j}\le 0$; the joint test has null $\Delta_{76}\le 0$ or $\Delta_{78}\le 0$ and its $p$-value is the larger of the two. Each contrast is the median over the fold assignments of the difference computed within an assignment, so it need not equal the difference of the medians in Panel~A. A median of $p$-values is not itself a $p$-value; the reported $p$-value is twice the median over the fold assignments (at most one), which is valid whatever the dependence between assignments.
+}
+\end{minipage}
+\end{table}

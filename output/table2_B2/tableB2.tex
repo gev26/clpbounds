@@ -1,0 +1,66 @@
+\begin{table}[p]
+\centering
+\caption{\textsc{Set-identified response probabilities: Jobs First, $10\times14$ coarse design, LASSO by cross-fitting scheme}}
+\label{tab:kt_lasso_appendix}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\toprule
+\toprule
+ & \multicolumn{5}{c}{Estimated bounds} \\
+\cmidrule(lr){2-6}
+ & & \multicolumn{2}{c}{Core LASSO} & \multicolumn{2}{c}{Expanded LASSO} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Symbol & Without covariates & GroupKFold & KFold & GroupKFold & KFold \\
+\midrule
+$\pi_{0n,1r}$ & $[0.047,\,0.589]$ & $[0.047,\,0.535]$ & $[0.047,\,0.523]$ & $[0.040,\,0.511]$ & $[0.047,\,0.461]$ \\
+ & $(0.000,\,0.906)$ & $(0.000,\,0.798)$ & $(0.000,\,0.772)$ & $(0.000,\,0.760)$ & $(0.000,\,0.694)$ \\
+\addlinespace[0.55em]
+$\pi_{1n,1r}$ & $[0.377,\,0.957]$ & $[0.376,\,0.709]$ & $[0.376,\,0.650]$ & $[0.376,\,0.698]$ & $[0.376,\,0.626]$ \\
+ & $(0.293,\,1.000)$ & $(0.291,\,0.890)$ & $(0.291,\,0.804)$ & $(0.292,\,0.867)$ & $(0.292,\,0.772)$ \\
+\addlinespace[0.55em]
+$\pi_{2n,1r}$ & $[0.274,\,1.000]$ & $[0.274,\,0.563]$ & $[0.271,\,0.529]$ & $[0.274,\,0.588]$ & $[0.274,\,0.547]$ \\
+ & $(0.155,\,1.000)$ & $(0.155,\,0.743)$ & $(0.156,\,0.685)$ & $(0.155,\,0.756)$ & $(0.155,\,0.693)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,0n}$ & $[0.000,\,0.163]$ & $[0.000,\,0.147]$ & $[0.000,\,0.143]$ & $[0.000,\,0.140]$ & $[0.000,\,0.125]$ \\
+ & $(0.000,\,0.239)$ & $(0.000,\,0.208)$ & $(0.000,\,0.200)$ & $(0.000,\,0.199)$ & $(0.000,\,0.177)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,1n}$ & $[0.000,\,0.163]$ & $[0.000,\,0.093]$ & $[0.000,\,0.077]$ & $[0.000,\,0.090]$ & $[0.000,\,0.070]$ \\
+ & $(0.000,\,0.239)$ & $(0.000,\,0.141)$ & $(0.000,\,0.118)$ & $(0.000,\,0.133)$ & $(0.000,\,0.107)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,2n}$ & $[0.000,\,0.156]$ & $[0.000,\,0.062]$ & $[0.000,\,0.055]$ & $[0.000,\,0.067]$ & $[0.000,\,0.059]$ \\
+ & $(0.000,\,0.178)$ & $(0.000,\,0.096)$ & $(0.000,\,0.082)$ & $(0.000,\,0.099)$ & $(0.000,\,0.084)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,1r}$ & $[0.000,\,0.163]$ & $[0.000,\,0.166]$ & $[0.000,\,0.164]$ & $[0.001,\,0.166]$ & $[0.016,\,0.163]$ \\
+ & $(0.000,\,0.239)$ & $(0.000,\,0.243)$ & $(0.000,\,0.239)$ & $(0.000,\,0.242)$ & $(0.000,\,0.240)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,2u}$ & $[0.031,\,0.051]$ & $[0.031,\,0.045]$ & $[0.031,\,0.045]$ & $[0.031,\,0.044]$ & $[0.031,\,0.042]$ \\
+ & $(0.022,\,0.061)$ & $(0.022,\,0.057)$ & $(0.022,\,0.055)$ & $(0.022,\,0.055)$ & $(0.022,\,0.052)$ \\
+\addlinespace[0.55em]
+$\pi_{2u,1r}$ & $[0.000,\,1.000]$ & $[0.000,\,0.672]$ & $[0.000,\,0.673]$ & $[0.000,\,0.612]$ & $[0.000,\,0.524]$ \\
+ & $(0.000,\,1.000)$ & $(0.000,\,1.000)$ & $(0.000,\,1.000)$ & $(0.000,\,1.000)$ & $(0.000,\,0.905)$ \\
+\addlinespace[1.1em]
+$\pi_{0,1+}$ & $[0.160,\,0.160]$ & $[0.160,\,0.160]$ & $[0.160,\,0.160]$ & $[0.160,\,0.160]$ & $[0.160,\,0.160]$ \\
+ & $(0.092,\,0.235)$ & $(0.092,\,0.235)$ & $(0.092,\,0.235)$ & $(0.092,\,0.235)$ & $(0.092,\,0.235)$ \\
+\addlinespace[0.55em]
+$\pi_{n,p}$ & $[0.225,\,0.430]$ & $[0.221,\,0.433]$ & $[0.224,\,0.432]$ & $[0.222,\,0.425]$ & $[0.225,\,0.410]$ \\
+ & $(0.160,\,0.544)$ & $(0.153,\,0.549)$ & $(0.158,\,0.541)$ & $(0.155,\,0.543)$ & $(0.159,\,0.526)$ \\
+\addlinespace[0.55em]
+$\pi_{0r,n}$ & $[0.000,\,0.163]$ & $[0.000,\,0.166]$ & $[0.000,\,0.165]$ & $[0.000,\,0.160]$ & $[0.000,\,0.147]$ \\
+ & $(0.000,\,0.239)$ & $(0.000,\,0.231)$ & $(0.000,\,0.227)$ & $(0.000,\,0.225)$ & $(0.000,\,0.210)$ \\
+\bottomrule
+\end{tabular*}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Earnings codes $0,1,2$ denote zero, positive earnings at or below the quarterly poverty cutoff, and earnings above the cutoff; $1+$ denotes positive earnings. $n,r,u,p$ denote nonparticipation, truthful participation, participation with underreporting, and participation irrespective of reporting; in each symbol the first state is the one occupied under AFDC and the second the one occupied under Jobs First. The last three rows are composites: $\pi_{0,1+}$ from not working to working, $\pi_{n,p}$ from off welfare to on welfare, and $\pi_{0r,n}$ from on welfare and not working to off welfare. Square brackets give estimated lower and upper bounds; parentheses give 95\% confidence intervals; both are clipped to $[0,1]$ when needed. The estimates without covariates use the same estimator with a constant first stage and equal the bounds of the completed linear program at the pooled moments; they involve no folds, and where such a bound equals zero or one, the confidence limit equals the estimate. The LASSO estimates use 28 core or 255 expanded covariates and five-fold cross-fitting. GroupKFold assigns all quarters of a woman to one fold. KFold assigns the 29,662 person-quarters to folds individually, so that quarters of the same woman enter both the training and the held-out folds. Each estimate is the median over $51$ random assignments to five folds, and its confidence limits add to the bootstrap radius the variation of the estimate across fold assignments, adapting the median method of \citet{chernozhukov2016double}. An estimate with covariates can lie outside the bounds without covariates, because the dual vertices are selected on the training folds. The 95\% confidence interval is the union of the lower- and upper-bound confidence intervals, each from the person-clustered \(\operatorname{Exp}(1)\) multiplier bootstrap with 200 draws. Dual vertices are selected at fitted moments projected onto the feasible cone of the completed program and are evaluated at the original signals of all 29,662 quarters. All ratios use the observed Horvitz--Thompson source share.
+}
+\end{minipage}
+\end{table}

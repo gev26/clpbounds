@@ -1,0 +1,82 @@
+###############################################################################
+# Script     : table3_B3_clp_granular.py
+# Started    : 2026-12-25 02:37:22
+# Command    : table3_B3_clp_granular.py
+# Data dir   : data
+# Output dir : output/table3_B3
+# Python 3.13.5 | numpy 2.4.3 | pandas 3.0.1 | scipy 1.17.1 | scikit-learn 1.8.0 | statsmodels 0.14.6
+###############################################################################
+
+[JF DATA]  Loading policy rules from data/PolicyRules.dta
+  Policy rules: 60 rows, years 1996-2000, sizes 1-12
+[JF DATA]  Loading data/JF.dta
+  Loaded: 129,681 rows x 225 columns
+  After filter Q1-Q7 & kidcount not missing: 97,482 rows
+  After merge with policy rules: 97,482 rows
+  After keeping 1 month/quarter: 32,494 person-quarters
+  Included (consistent welfare status): 29,662  Excluded (mixed): 2,832  P(included) = 0.913
+  Fitting propensity-score logit on 4,642 persons (60 variables)
+  pscorewt range: [1.2301, 4.2934]
+
+  Final sample: 29,662 person-quarters from 4,641 persons
+  Jobs First: 14,878 person-quarters   AFDC: 14,784 person-quarters
+  Person-quarters per granular state:
+    Row  0 (0n  ):  3,910
+    Row  9 (0p  ): 11,942
+    Row  1 (b1n ):    474
+    Row  2 (b2n ):    461
+    Row  3 (b3n ):    548
+    Row  4 (b4n ):    733
+    Row  5 (b5n ):    834
+    Row  6 (b6n ):    714
+    Row 10 (b6p ):    173
+    Row  7 (b7n ):    630
+    Row 11 (b7p ):    128
+    Row  8 (b8n ):  1,129
+    Row 12 (b8p ):    169
+    Reference (b1p..b5p):  7,817
+  IPW-weighted granular state shares:
+    JF    (N=14,878):  0n=0.1278  0p=0.3587  b1n=0.0160  b2n=0.0131  b3n=0.0113  b4n=0.0164  b5n=0.0213  b6n=0.0196  b6p=0.0089  b7n=0.0165  b7p=0.0064  b8n=0.0333  b8p=0.0076
+    AFDC  (N=14,784):  0n=0.1353  0p=0.4490  b1n=0.0161  b2n=0.0176  b3n=0.0254  b4n=0.0326  b5n=0.0346  b6n=0.0283  b7n=0.0258  b8n=0.0423
+
+    Extended covariates: 28 base + 227 constructed = 255
+
+Completed granular programs, 51 fold assignments; Specification 8, median quarters outside the cone: {'LASSO core': 19287, 'LASSO expanded': 14777}
+Completed matrices: {'spec1': '15x23', 'spec2': '13x17', 'spec3': '19x37', 'spec4': '23x39', 'spec5': '27x45', 'spec6': '27x45', 'spec7': '27x69', 'spec8': '31x51'}
+         target         column  lb_raw  ub_raw  ci_lo_raw  ci_hi_raw
+ beta(b6n,->1r)  No covariates  0.3011  1.0000     0.1647     1.0000
+ beta(b7n,->1r)  No covariates  0.3560  1.0000     0.2197     1.0000
+ beta(b8n,->1r)  No covariates  0.2070  1.0000     0.0432     1.0000
+Coarse 2n -> 1r  No covariates  0.2745  1.0000     0.1552     1.0000
+ beta(b1n,->1r)  No covariates  0.0000  1.0000     0.0000     1.0000
+ beta(b2n,->1r)  No covariates  0.2496  1.0000     0.0926     1.0000
+ beta(b3n,->1r)  No covariates  0.5518  1.0000     0.4323     1.0000
+ beta(b4n,->1r)  No covariates  0.4935  1.0000     0.3928     1.0000
+ beta(b5n,->1r)  No covariates  0.3805  1.0000     0.2695     1.0000
+Coarse 1n -> 1r  No covariates  0.3774  0.9570     0.3102     1.2277
+ beta(b6n,->1r)     LASSO core  0.3011  0.8253     0.1647     1.0884
+ beta(b7n,->1r)     LASSO core  0.3552  0.8812     0.2174     1.0965
+ beta(b8n,->1r)     LASSO core  0.1955  0.5346     0.0373     0.8212
+Coarse 2n -> 1r     LASSO core  0.2686  0.5998     0.1521     0.7847
+ beta(b1n,->1r)     LASSO core -0.0963  0.9836    -0.2771     1.2775
+ beta(b2n,->1r)     LASSO core  0.2496  0.9767     0.0926     1.2271
+ beta(b3n,->1r)     LASSO core  0.5442  0.9925     0.4336     1.1596
+ beta(b4n,->1r)     LASSO core  0.4935  0.9860     0.3928     1.1545
+ beta(b5n,->1r)     LASSO core  0.3805  0.9369     0.2695     1.1665
+Coarse 1n -> 1r     LASSO core  0.3604  0.6989     0.2813     0.8703
+ beta(b6n,->1r) LASSO expanded  0.3011  0.8542     0.1647     1.1285
+ beta(b7n,->1r) LASSO expanded  0.3560  0.8196     0.2197     1.1024
+ beta(b8n,->1r) LASSO expanded  0.2070  0.5779     0.0432     0.8489
+Coarse 2n -> 1r LASSO expanded  0.2745  0.6195     0.1552     0.8014
+ beta(b1n,->1r) LASSO expanded -0.0692  1.0078    -0.2464     1.4066
+ beta(b2n,->1r) LASSO expanded  0.2496  0.9967     0.0926     1.3260
+ beta(b3n,->1r) LASSO expanded  0.5518  1.0009     0.4323     1.2312
+ beta(b4n,->1r) LASSO expanded  0.4935  0.9879     0.3928     1.2006
+ beta(b5n,->1r) LASSO expanded  0.3805  0.9144     0.2695     1.1831
+Coarse 1n -> 1r LASSO expanded  0.3681  0.6936     0.2878     0.8598
+  wrote output/table3_B3/table3_B3_results.csv
+  wrote output/table3_B3/table3.tex
+  wrote output/table3_B3/tableB3.tex
+###############################################################################
+# Finished   : 2026-12-25 02:37:23  (runtime 0.0 min)
+###############################################################################

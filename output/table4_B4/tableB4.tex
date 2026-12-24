@@ -1,0 +1,340 @@
+\begin{table}[p]
+\centering
+\caption{\textsc{Set-identified monetary bounds: Jobs First, selected specifications}}
+\label{tab:welfare_bounds}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & \multicolumn{3}{c}{Dollars per month} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Without covariates & Core LASSO & Expanded LASSO \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A. Coarse program} (design matrix $10\times14$)} \\
+\addlinespace[0.25em]
+\multirow{2.00}{*}{$\,2n\!\to\!1r$} &  & $2n$ & $1r$ & $[{-}85.23,\,{-}23.39]$ & $[{-}48.72,\,{-}23.34]$ & $[{-}50.00,\,{-}23.39]$ \\
+ &  &  &  & $({-}95.44,\,{-}10.06)$ & $({-}65.97,\,{-}10.00)$ & $({-}66.01,\,{-}10.06)$ \\
+\addlinespace[1.1em]
+\multirow{2.00}{*}{$\,1n\!\to\!1r$} &  & $1n$ & $1r$ & $[12.14,\,30.81]$ & $[12.14,\,22.82]$ & $[12.14,\,22.54]$ \\
+ &  &  &  & $(8.42,\,40.31)$ & $(8.42,\,29.02)$ & $(8.42,\,28.45)$ \\
+\addlinespace[0.5em]
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B. Specification~2} (design matrix $13\times17$)} \\
+\addlinespace[0.25em]
+\multirow{9.26}{*}{$\,2n\!\to\!1r$} & \ldelim\{{9.26}{*} & $2n$ & $l_{1}r$ & $[{-}28.88,\,{-}28.88]$ & $[{-}28.88,\,{-}28.88]$ & $[{-}28.88,\,{-}28.88]$ \\
+ &  &  &  & $({-}43.41,\,{-}15.72)$ & $({-}43.41,\,{-}15.72)$ & $({-}43.41,\,{-}15.72)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $l_{2}r$ & $[{-}30.81,\,{-}30.81]$ & $[{-}30.81,\,{-}30.81]$ & $[{-}30.81,\,{-}30.81]$ \\
+ &  &  &  & $({-}40.58,\,{-}22.69)$ & $({-}40.58,\,{-}22.69)$ & $({-}40.58,\,{-}22.69)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $l_{3}r$ & $[{-}24.39,\,0.00]$ & $[{-}1.32,\,2.86]$ & $[{-}1.64,\,0.52]$ \\
+ &  &  &  & $({-}36.74,\,0.00)$ & $({-}16.23,\,9.30)$ & $({-}16.67,\,4.25)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $1r$ & $[{-}84.08,\,{-}59.69]$ & $[{-}61.02,\,{-}56.83]$ & $[{-}61.33,\,{-}59.18]$ \\
+ &  &  &  & $({-}93.79,\,{-}41.26)$ & $({-}73.78,\,{-}39.43)$ & $({-}74.07,\,{-}41.17)$ \\
+\addlinespace[1.1em]
+\multirow{2.00}{*}{$\,1n\!\to\!1r$} &  & $1n$ & $1r$ & $[12.14,\,23.75]$ & $[12.11,\,23.46]$ & $[12.12,\,23.73]$ \\
+ &  &  &  & $(8.42,\,35.55)$ & $(8.38,\,32.87)$ & $(8.40,\,33.12)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} State labels follow Table~\ref{tab:main}; see Appendix~\ref{subsec:specs} for the specifications, and the panel headings for the dimensions of the completed constraint matrix. Each row gives the contribution of one transition to mean monthly earnings plus cash transfers, in dollars per member of the analysis population; the last row of each flow, from $2n$ or $1n$ to $1r$, gives the contribution of the whole flow. Directions use the transition-specific monetary weights and zeros on other coordinates; the fixed-weight calibration is illustrative, see Table~\ref{tab:welfare_main}. Square brackets give estimated lower and upper bounds; parentheses give 95\% confidence intervals, conditional on the fixed monetary weights. The estimates without covariates use the same estimator with a constant first stage and equal the bounds of the completed linear program at the pooled moments; where such a bound equals zero, the confidence limit equals the estimate. The LASSO estimates use 28 core or 255 expanded covariates and five-fold cross-fitting by woman; each estimate is the median over $51$ random assignments of the women to five folds, and its confidence limits add to the bootstrap radius the variation of the estimate across fold assignments, adapting the median method of \citet{chernozhukov2016double}. An estimate with covariates can lie outside the bounds without covariates, because the dual vertices are selected on the training folds. The 95\% confidence interval is the union of the lower- and upper-bound confidence intervals, each from the person-clustered \(\operatorname{Exp}(1)\) multiplier bootstrap with 200 draws. Dual vertices are selected at fitted moments projected onto the feasible cone of the completed program and are evaluated at the original signals of all 29,662 quarters. Specification~2 also imposes two equalities (the net change of the shares on assistance in bins $l_{1}$ and $l_{2}$ is attributed to the inflows from $2n$), so its bounds are not comparable with those of the other panels.
+}
+\end{minipage}
+\end{table}
+\begin{table}[p]
+\ContinuedFloat
+\centering
+\caption{\textsc{Set-identified monetary bounds: Jobs First, selected specifications}}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & \multicolumn{3}{c}{Dollars per month} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Without covariates & Core LASSO & Expanded LASSO \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel C. Specification~8} (design matrix $31\times51$)} \\
+\addlinespace[0.25em]
+\multirow{9.26}{*}{$\,2n\!\to\!1r$} & \ldelim\{{9.26}{*} & $b_{6}n$ & $1r$ & $[{-}11.45,\,{-}3.45]$ & $[{-}9.45,\,{-}3.45]$ & $[{-}9.78,\,{-}3.45]$ \\
+ &  &  &  & $({-}12.98,\,{-}1.48)$ & $({-}12.82,\,{-}1.48)$ & $({-}13.18,\,{-}1.48)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $1r$ & $[{-}16.68,\,{-}5.94]$ & $[{-}14.70,\,{-}5.92]$ & $[{-}13.67,\,{-}5.94]$ \\
+ &  &  &  & $({-}19.12,\,{-}2.50)$ & $({-}18.90,\,{-}2.47)$ & $({-}18.84,\,{-}2.50)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $1r$ & $[{-}57.11,\,{-}11.82]$ & $[{-}30.53,\,{-}11.16]$ & $[{-}33.00,\,{-}11.82]$ \\
+ &  &  &  & $({-}65.38,\,{-}0.81)$ & $({-}47.58,\,{-}0.41)$ & $({-}49.82,\,{-}0.81)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $1r$ & $[{-}85.23,\,{-}21.20]$ & $[{-}48.57,\,{-}20.49]$ & $[{-}51.55,\,{-}21.20]$ \\
+ &  &  &  & $({-}95.22,\,{-}7.13)$ & $({-}67.45,\,{-}6.78)$ & $({-}69.79,\,{-}7.13)$ \\
+\addlinespace[1.1em]
+\multirow{14.11}{*}{$\,1n\!\to\!1r$} & \ldelim\{{14.11}{*} & $b_{1}n$ & $1r$ & $[0.00,\,14.14]$ & $[{-}1.36,\,13.91]$ & $[{-}0.98,\,14.25]$ \\
+ &  &  &  & $(0.00,\,16.37)$ & $({-}3.94,\,18.70)$ & $({-}3.56,\,20.38)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $1r$ & $[2.69,\,10.77]$ & $[2.69,\,10.52]$ & $[2.69,\,10.74]$ \\
+ &  &  &  & $(0.39,\,12.39)$ & $(0.39,\,13.74)$ & $(0.39,\,14.58)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $1r$ & $[4.94,\,8.95]$ & $[4.87,\,8.89]$ & $[4.94,\,8.96]$ \\
+ &  &  &  & $(3.37,\,10.16)$ & $(3.29,\,10.87)$ & $(3.37,\,11.40)$ \\
+\addlinespace[0.55em]
+ &  & $b_{4}n$ & $1r$ & $[1.73,\,3.50]$ & $[1.73,\,3.45]$ & $[1.73,\,3.45]$ \\
+ &  &  &  & $(1.13,\,3.94)$ & $(1.13,\,4.17)$ & $(1.13,\,4.30)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $1r$ & $[{-}5.17,\,{-}1.97]$ & $[{-}4.84,\,{-}1.97]$ & $[{-}4.73,\,{-}1.97]$ \\
+ &  &  &  & $({-}5.71,\,{-}1.14)$ & $({-}6.14,\,{-}1.14)$ & $({-}6.24,\,{-}1.14)$ \\
+\addlinespace[0.55em]
+ &  & $1n$ & $1r$ & $[4.18,\,35.40]$ & $[2.77,\,30.87]$ & $[3.69,\,31.48]$ \\
+ &  &  &  & $(0.50,\,38.86)$ & $({-}2.36,\,39.05)$ & $({-}1.58,\,41.00)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Notes as on the first page of this table.
+}
+\end{minipage}
+\end{table}
+\begin{table}[p]
+\ContinuedFloat
+\centering
+\caption{\textsc{Set-identified monetary bounds: Jobs First, selected specifications}}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & \multicolumn{3}{c}{Dollars per month} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Without covariates & Core LASSO & Expanded LASSO \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel D. Specification~7} (design matrix $27\times69$)} \\
+\addlinespace[0.25em]
+\multirow{38.32}{*}{$\,2n\!\to\!1r$} & \ldelim\{{38.32}{*} & $b_{6}n$ & $b_{1}r$ & $[{-}21.93,\,0.00]$ & $[{-}19.46,\,0.00]$ & $[{-}19.32,\,0.00]$ \\
+ &  &  &  & $({-}24.87,\,0.00)$ & $({-}25.03,\,0.00)$ & $({-}25.75,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{6}n$ & $b_{2}r$ & $[{-}14.42,\,0.00]$ & $[{-}12.53,\,0.00]$ & $[{-}12.78,\,0.00]$ \\
+ &  &  &  & $({-}16.34,\,0.00)$ & $({-}16.63,\,0.00)$ & $({-}17.46,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{6}n$ & $b_{3}r$ & $[{-}7.39,\,0.00]$ & $[{-}6.50,\,0.00]$ & $[{-}6.75,\,0.00]$ \\
+ &  &  &  & $({-}8.38,\,0.00)$ & $({-}8.51,\,0.00)$ & $({-}9.05,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{6}n$ & $b_{4}r$ & $[{-}0.50,\,0.00]$ & $[{-}0.45,\,0.00]$ & $[{-}0.46,\,0.00]$ \\
+ &  &  &  & $({-}0.57,\,0.00)$ & $({-}0.59,\,0.00)$ & $({-}0.61,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{6}n$ & $b_{5}r$ & $[0.00,\,5.60]$ & $[0.00,\,5.42]$ & $[0.00,\,5.58]$ \\
+ &  &  &  & $(0.00,\,6.43)$ & $(0.00,\,6.93)$ & $(0.00,\,7.36)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $b_{1}r$ & $[{-}26.24,\,0.00]$ & $[{-}23.20,\,0.00]$ & $[{-}22.91,\,0.00]$ \\
+ &  &  &  & $({-}30.08,\,0.00)$ & $({-}29.02,\,0.00)$ & $({-}30.37,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $b_{2}r$ & $[{-}19.39,\,0.00]$ & $[{-}19.14,\,0.00]$ & $[{-}17.53,\,0.00]$ \\
+ &  &  &  & $({-}22.22,\,0.00)$ & $({-}23.92,\,0.00)$ & $({-}23.29,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $b_{3}r$ & $[{-}12.98,\,0.00]$ & $[{-}12.55,\,0.00]$ & $[{-}12.61,\,0.00]$ \\
+ &  &  &  & $({-}14.88,\,0.00)$ & $({-}15.99,\,0.00)$ & $({-}16.55,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $b_{4}r$ & $[{-}6.70,\,0.00]$ & $[{-}6.54,\,0.00]$ & $[{-}6.29,\,0.00]$ \\
+ &  &  &  & $({-}7.68,\,0.00)$ & $({-}8.19,\,0.00)$ & $({-}8.26,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{7}n$ & $b_{5}r$ & $[{-}0.15,\,0.00]$ & $[{-}0.14,\,0.00]$ & $[{-}0.14,\,0.00]$ \\
+ &  &  &  & $({-}0.18,\,0.00)$ & $({-}0.17,\,0.00)$ & $({-}0.18,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $b_{1}r$ & $[{-}72.80,\,0.00]$ & $[{-}43.44,\,0.00]$ & $[{-}46.10,\,0.00]$ \\
+ &  &  &  & $({-}83.35,\,0.00)$ & $({-}61.56,\,0.00)$ & $({-}66.08,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $b_{2}r$ & $[{-}61.56,\,0.00]$ & $[{-}36.26,\,0.00]$ & $[{-}38.61,\,0.00]$ \\
+ &  &  &  & $({-}70.47,\,0.00)$ & $({-}53.74,\,0.00)$ & $({-}56.31,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $b_{3}r$ & $[{-}51.04,\,0.00]$ & $[{-}32.22,\,0.00]$ & $[{-}34.65,\,0.00]$ \\
+ &  &  &  & $({-}58.43,\,0.00)$ & $({-}45.73,\,0.00)$ & $({-}48.84,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $b_{4}r$ & $[{-}40.74,\,0.00]$ & $[{-}27.93,\,0.00]$ & $[{-}28.02,\,0.00]$ \\
+ &  &  &  & $({-}46.64,\,0.00)$ & $({-}38.60,\,0.00)$ & $({-}38.63,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{8}n$ & $b_{5}r$ & $[{-}16.87,\,0.00]$ & $[{-}16.05,\,0.00]$ & $[{-}17.44,\,0.00]$ \\
+ &  &  &  & $({-}19.38,\,0.00)$ & $({-}21.00,\,0.00)$ & $({-}23.53,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $1r$ & $[{-}120.98,\,{-}4.95]$ & $[{-}72.02,\,{-}4.43]$ & $[{-}75.39,\,{-}4.32]$ \\
+ &  &  &  & $({-}135.23,\,4.10)$ & $({-}94.72,\,4.81)$ & $({-}97.87,\,4.70)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Notes as on the first page of this table.
+}
+\end{minipage}
+\end{table}
+\begin{table}[p]
+\ContinuedFloat
+\centering
+\caption{\textsc{Set-identified monetary bounds: Jobs First, selected specifications}}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & \multicolumn{3}{c}{Dollars per month} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Without covariates & Core LASSO & Expanded LASSO \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel D. Specification~7 (continued)} (design matrix $27\times69$)} \\
+\addlinespace[0.25em]
+\multirow{35.89}{*}{$\,1n\!\to\!1r$} & \ldelim\{{35.89}{*} & $b_{1}n$ & $b_{1}r$ & $[0.00,\,8.17]$ & $[0.00,\,8.98]$ & $[0.00,\,8.52]$ \\
+ &  &  &  & $(0.00,\,9.46)$ & $(0.00,\,12.25)$ & $(0.00,\,12.17)$ \\
+\addlinespace[0.55em]
+ &  & $b_{1}n$ & $b_{2}r$ & $[0.00,\,12.45]$ & $[0.00,\,13.13]$ & $[0.00,\,12.55]$ \\
+ &  &  &  & $(0.00,\,14.41)$ & $(0.00,\,18.13)$ & $(0.00,\,18.27)$ \\
+\addlinespace[0.55em]
+ &  & $b_{1}n$ & $b_{3}r$ & $[0.00,\,16.45]$ & $[0.00,\,17.39]$ & $[0.00,\,17.23]$ \\
+ &  &  &  & $(0.00,\,19.04)$ & $(0.00,\,23.86)$ & $(0.00,\,24.62)$ \\
+\addlinespace[0.55em]
+ &  & $b_{1}n$ & $b_{4}r$ & $[0.00,\,20.37]$ & $[0.00,\,21.26]$ & $[0.00,\,20.79]$ \\
+ &  &  &  & $(0.00,\,23.58)$ & $(0.00,\,29.66)$ & $(0.00,\,30.09)$ \\
+\addlinespace[0.55em]
+ &  & $b_{1}n$ & $b_{5}r$ & $[0.00,\,24.45]$ & $[0.00,\,23.95]$ & $[0.00,\,23.90]$ \\
+ &  &  &  & $(0.00,\,28.30)$ & $(0.00,\,32.15)$ & $(0.00,\,35.12)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $b_{1}r$ & $[0.00,\,4.23]$ & $[0.00,\,4.50]$ & $[0.00,\,4.41]$ \\
+ &  &  &  & $(0.00,\,4.87)$ & $(0.00,\,5.66)$ & $(0.00,\,6.08)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $b_{2}r$ & $[0.00,\,8.92]$ & $[0.00,\,8.70]$ & $[0.00,\,8.87]$ \\
+ &  &  &  & $(0.00,\,10.26)$ & $(0.00,\,11.26)$ & $(0.00,\,12.26)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $b_{3}r$ & $[0.00,\,13.30]$ & $[0.00,\,12.93]$ & $[0.00,\,13.67]$ \\
+ &  &  &  & $(0.00,\,15.31)$ & $(0.00,\,16.69)$ & $(0.00,\,18.74)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $b_{4}r$ & $[0.00,\,17.59]$ & $[0.00,\,17.26]$ & $[0.00,\,17.86]$ \\
+ &  &  &  & $(0.00,\,20.25)$ & $(0.00,\,22.77)$ & $(0.00,\,24.61)$ \\
+\addlinespace[0.55em]
+ &  & $b_{2}n$ & $b_{5}r$ & $[0.00,\,22.06]$ & $[0.00,\,23.34]$ & $[0.00,\,23.32]$ \\
+ &  &  &  & $(0.00,\,25.39)$ & $(0.00,\,29.48)$ & $(0.00,\,31.95)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $b_{1}r$ & $[{-}0.48,\,0.00]$ & $[{-}0.50,\,0.00]$ & $[{-}0.50,\,0.00]$ \\
+ &  &  &  & $({-}0.54,\,0.00)$ & $({-}0.60,\,0.00)$ & $({-}0.63,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $b_{2}r$ & $[0.00,\,6.28]$ & $[0.00,\,6.53]$ & $[0.00,\,6.43]$ \\
+ &  &  &  & $(0.00,\,7.13)$ & $(0.00,\,8.05)$ & $(0.00,\,8.20)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $b_{3}r$ & $[0.00,\,12.60]$ & $[0.00,\,13.12]$ & $[0.00,\,13.05]$ \\
+ &  &  &  & $(0.00,\,14.30)$ & $(0.00,\,16.06)$ & $(0.00,\,16.64)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $b_{4}r$ & $[0.00,\,18.79]$ & $[0.00,\,19.13]$ & $[0.00,\,19.57]$ \\
+ &  &  &  & $(0.00,\,21.33)$ & $(0.00,\,23.62)$ & $(0.00,\,25.25)$ \\
+\addlinespace[0.55em]
+ &  & $b_{3}n$ & $b_{5}r$ & $[0.00,\,23.60]$ & $[0.00,\,19.67]$ & $[0.00,\,22.39]$ \\
+ &  &  &  & $(0.00,\,27.11)$ & $(0.00,\,24.38)$ & $(0.00,\,28.67)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Notes as on the first page of this table.
+}
+\end{minipage}
+\end{table}
+\begin{table}[p]
+\ContinuedFloat
+\centering
+\caption{\textsc{Set-identified monetary bounds: Jobs First, selected specifications}}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & \multicolumn{3}{c}{Dollars per month} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Without covariates & Core LASSO & Expanded LASSO \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel D. Specification~7 (continued)} (design matrix $27\times69$)} \\
+\addlinespace[0.25em]
+\multirow{26.21}{*}{$\,1n\!\to\!1r$ (cont.)} & \ldelim\{{26.21}{*} & $b_{4}n$ & $b_{1}r$ & $[{-}8.59,\,0.00]$ & $[{-}8.74,\,0.00]$ & $[{-}8.67,\,0.00]$ \\
+ &  &  &  & $({-}9.67,\,0.00)$ & $({-}10.37,\,0.00)$ & $({-}10.79,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{4}n$ & $b_{2}r$ & $[0.00,\,0.07]$ & $[0.00,\,0.08]$ & $[0.00,\,0.08]$ \\
+ &  &  &  & $(0.00,\,0.08)$ & $(0.00,\,0.09)$ & $(0.00,\,0.09)$ \\
+\addlinespace[0.55em]
+ &  & $b_{4}n$ & $b_{3}r$ & $[0.00,\,8.17]$ & $[0.00,\,8.41]$ & $[0.00,\,8.36]$ \\
+ &  &  &  & $(0.00,\,9.21)$ & $(0.00,\,10.30)$ & $(0.00,\,10.42)$ \\
+\addlinespace[0.55em]
+ &  & $b_{4}n$ & $b_{4}r$ & $[0.00,\,16.10]$ & $[0.00,\,17.02]$ & $[0.00,\,16.85]$ \\
+ &  &  &  & $(0.00,\,18.14)$ & $(0.00,\,20.57)$ & $(0.00,\,20.96)$ \\
+\addlinespace[0.55em]
+ &  & $b_{4}n$ & $b_{5}r$ & $[0.00,\,17.78]$ & $[0.00,\,17.69]$ & $[0.00,\,18.26]$ \\
+ &  &  &  & $(0.00,\,20.42)$ & $(0.00,\,21.34)$ & $(0.00,\,22.64)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $b_{1}r$ & $[{-}18.02,\,0.00]$ & $[{-}16.92,\,0.00]$ & $[{-}16.52,\,0.00]$ \\
+ &  &  &  & $({-}19.89,\,0.00)$ & $({-}21.15,\,0.00)$ & $({-}21.71,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $b_{2}r$ & $[{-}8.81,\,0.00]$ & $[{-}8.68,\,0.00]$ & $[{-}8.05,\,0.00]$ \\
+ &  &  &  & $({-}9.72,\,0.00)$ & $({-}11.04,\,0.00)$ & $({-}10.70,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $b_{3}r$ & $[{-}0.20,\,0.00]$ & $[{-}0.20,\,0.00]$ & $[{-}0.19,\,0.00]$ \\
+ &  &  &  & $({-}0.22,\,0.00)$ & $({-}0.25,\,0.00)$ & $({-}0.25,\,0.00)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $b_{4}r$ & $[0.00,\,8.24]$ & $[0.00,\,8.16]$ & $[0.00,\,8.23]$ \\
+ &  &  &  & $(0.00,\,9.09)$ & $(0.00,\,10.27)$ & $(0.00,\,10.53)$ \\
+\addlinespace[0.55em]
+ &  & $b_{5}n$ & $b_{5}r$ & $[0.00,\,11.68]$ & $[0.00,\,11.77]$ & $[0.00,\,12.39]$ \\
+ &  &  &  & $(0.00,\,13.41)$ & $(0.00,\,14.42)$ & $(0.00,\,15.96)$ \\
+\addlinespace[0.55em]
+ &  & $1n$ & $1r$ & $[{-}26.03,\,75.91]$ & $[{-}23.23,\,71.61]$ & $[{-}22.26,\,72.01]$ \\
+ &  &  &  & $({-}28.75,\,80.79)$ & $({-}28.83,\,84.05)$ & $({-}28.24,\,85.91)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Notes as on the first page of this table.
+}
+\end{minipage}
+\end{table}

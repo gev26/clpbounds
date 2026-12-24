@@ -1,0 +1,95 @@
+\begin{table}[p]
+\centering
+\caption{\textsc{Bounds on response probabilities: original earnings partition ($5 \times 9$ linear program), full-sample OLS}}
+\label{tab:main}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llcccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{}
+& \multicolumn{2}{c}{State occupied under}
+& & & & \multicolumn{1}{c}{95 percent CI} \\
+\cmidrule(lr){3-4}
+\cmidrule(lr){8-8}
+\multicolumn{2}{l}{Response type}
+& AFDC
+& JF
+& Symbol
+& \makecell[c]{Kline \& Tartari\\reported bounds}
+& \makecell[c]{Our\\estimate}
+& \\
+\midrule
+
+\multicolumn{8}{@{}l}{\textit{}} \\[0.25em]
+
+\multirow{5}{*}{Detailed}
+& \ldelim\{{5}{*}
+& $0n$ & $1r$ & $\pi_{0n,1r}$
+& $\{0.055,\,0.620\}$
+& $\{0.149,\,0.581\}$
+& $[0.053,\,0.888]$ \\
+
+&
+& $1n$ & $1r$ & $\pi_{1n,1r}$
+& $\{0.382,\,0.987\}$
+& $\{0.372,\,0.834\}$
+& $[0.295,\,1.000]$ \\
+
+&
+& $2n$ & $1r$ & $\pi_{2n,1r}$
+& $\{0.280,\,1.000\}$
+& $\{0.288,\,0.894\}$
+& $[0.179,\,1.000]$ \\
+
+&
+& $0r$ & $2u$ & $\pi_{0r,2u}$
+& $\{0.031,\,0.051\}$
+& $\{0.032,\,0.162\}$
+& $[0.023,\,0.236]$ \\
+
+&
+& $2u$ & $1r$ & $\pi_{2u,1r}$
+& $\{0.000,\,1.000\}$
+& $\{0.054,\,1.000\}$
+& $[0.000,\,1.000]$ \\
+
+\addlinespace[0.9em]
+
+\multirow{4}{*}{Composite}
+& \ldelim\{{4}{*}
+& \makecell[l]{Not working} & \makecell[l]{Working} & $\pi_{0,1+}$
+& $0.167$
+& $0.160$
+& $[0.092,\,0.235]$ \\
+
+&
+& \makecell[l]{Off welfare} & \makecell[l]{On welfare} & $\pi_{n,p}$
+& $\{0.231,\,0.445\}$
+& $\{0.265,\,0.428\}$
+& $[0.202,\,0.543]$ \\
+
+&
+& \makecell[l]{On welfare,\\not working} & \makecell[l]{Off welfare} & $\pi_{0r,n}$
+& $\{0.000,\,0.170\}$
+& $\{0.032,\,0.162\}$
+& $[0.008,\,0.237]$ \\
+
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\footnotesize
+\textit{Notes:} Number of state refers to earnings level, with $0$ indicating no earnings, $1$ indicating earnings below three times the monthly FPL, $2$ indicating earnings above three times the monthly FPL, and $1+$ indicating positive earnings. $n$ indicates welfare nonparticipation, $r$ indicates welfare participation with truthful reporting of earnings, $u$ indicates welfare participation with underreporting of earnings, and $p$ indicates welfare participation irrespective of reporting. Numbers in braces are estimated lower and upper bounds and clipped to $[0,1]$ when needed. Kline \& Tartari reported bounds column reproduces the corresponding estimates from their Table 5. For set-identified rows, the reported 95 percent confidence interval is the union of the lower- and upper-bound confidence intervals, each following the conservative multiplier-bootstrap procedure described in Section~\ref{sec:overview}, via the person-clustered \(\operatorname{Exp}(1)\) multiplier bootstrap with 200 draws. The results report the full-panel, no-split estimates with OLS first-stage. Each composite bound is obtained by setting the vector $q$ to one on the coordinates of the sub-bins that compose the coarse bin and to zero elsewhere (see Appendix~\ref{subsec:blocks}).
+}
+\end{minipage}
+\end{table}

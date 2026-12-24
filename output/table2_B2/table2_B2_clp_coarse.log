@@ -1,0 +1,111 @@
+###############################################################################
+# Script     : table2_B2_clp_coarse.py
+# Started    : 2026-12-25 02:33:13
+# Command    : table2_B2_clp_coarse.py
+# Data dir   : data
+# Output dir : output/table2_B2
+# Python 3.13.5 | numpy 2.4.3 | pandas 3.0.1 | scipy 1.17.1 | scikit-learn 1.8.0 | statsmodels 0.14.6
+###############################################################################
+
+[JF DATA]  Loading policy rules from data/PolicyRules.dta
+  Policy rules: 60 rows, years 1996-2000, sizes 1-12
+[JF DATA]  Loading data/JF.dta
+  Loaded: 129,681 rows x 225 columns
+  After filter Q1-Q7 & kidcount not missing: 97,482 rows
+  After merge with policy rules: 97,482 rows
+  After keeping 1 month/quarter: 32,494 person-quarters
+  Included (consistent welfare status): 29,662  Excluded (mixed): 2,832  P(included) = 0.913
+  Fitting propensity-score logit on 4,642 persons (60 variables)
+  pscorewt range: [1.2301, 4.2934]
+
+  Final sample: 29,662 person-quarters from 4,641 persons
+  Jobs First: 14,878 person-quarters   AFDC: 14,784 person-quarters
+  Person-quarters per granular state:
+    Row  0 (0n  ):  3,910
+    Row  9 (0p  ): 11,942
+    Row  1 (b1n ):    474
+    Row  2 (b2n ):    461
+    Row  3 (b3n ):    548
+    Row  4 (b4n ):    733
+    Row  5 (b5n ):    834
+    Row  6 (b6n ):    714
+    Row 10 (b6p ):    173
+    Row  7 (b7n ):    630
+    Row 11 (b7p ):    128
+    Row  8 (b8n ):  1,129
+    Row 12 (b8p ):    169
+    Reference (b1p..b5p):  7,817
+  IPW-weighted granular state shares:
+    JF    (N=14,878):  0n=0.1278  0p=0.3587  b1n=0.0160  b2n=0.0131  b3n=0.0113  b4n=0.0164  b5n=0.0213  b6n=0.0196  b6p=0.0089  b7n=0.0165  b7p=0.0064  b8n=0.0333  b8p=0.0076
+    AFDC  (N=14,784):  0n=0.1353  0p=0.4490  b1n=0.0161  b2n=0.0176  b3n=0.0254  b4n=0.0326  b5n=0.0346  b6n=0.0283  b7n=0.0258  b8n=0.0423
+
+    Extended covariates: 28 base + 227 constructed = 255
+
+Completed coarse program, 51 fold assignments; median quarters outside the cone (core, by woman): 11,109
+    scheme     target         column  lb_raw  ub_raw  ci_lo_raw  ci_hi_raw
+      none pi(0n->1r)  No covariates  0.0474  0.5892    -0.0624     0.9058
+      none pi(0r->0n)  No covariates -0.0000  0.1633    -0.0000     0.2393
+      none pi(2n->1r)  No covariates  0.2745  1.0000     0.1552     1.0000
+      none pi(0r->2n)  No covariates -0.0000  0.1557    -0.0000     0.1775
+      none pi(0r->1r)  No covariates -0.0000  0.1633    -0.0000     0.2393
+      none pi(0r->1n)  No covariates -0.0000  0.1633    -0.0000     0.2393
+      none pi(1n->1r)  No covariates  0.3770  0.9570     0.2929     1.2277
+      none pi(0r->2u)  No covariates  0.0313  0.0514     0.0220     0.0607
+      none pi(2u->1r)  No covariates -0.0000  1.0000    -0.0000     1.0000
+      none        TUW  No covariates  0.1605  0.1605     0.0919     0.2346
+      none     TUWelf  No covariates  0.2248  0.4296     0.1596     0.5441
+      none    Exit 0r  No covariates -0.0000  0.1633    -0.0000     0.2393
+groupkfold pi(0n->1r)     LASSO core  0.0474  0.5353    -0.0624     0.7982
+groupkfold pi(0r->0n)     LASSO core  0.0000  0.1470     0.0000     0.2084
+groupkfold pi(2n->1r)     LASSO core  0.2738  0.5628     0.1546     0.7430
+groupkfold pi(0r->2n)     LASSO core -0.0001  0.0619    -0.0041     0.0960
+groupkfold pi(0r->1r)     LASSO core -0.0030  0.1663    -0.0295     0.2427
+groupkfold pi(0r->1n)     LASSO core -0.0002  0.0934    -0.0005     0.1411
+groupkfold pi(1n->1r)     LASSO core  0.3761  0.7088     0.2915     0.8903
+groupkfold pi(0r->2u)     LASSO core  0.0313  0.0448     0.0220     0.0566
+groupkfold pi(2u->1r)     LASSO core  0.0000  0.6716     0.0000     1.1186
+groupkfold        TUW     LASSO core  0.1605  0.1605     0.0919     0.2346
+groupkfold     TUWelf     LASSO core  0.2210  0.4331     0.1535     0.5495
+groupkfold    Exit 0r     LASSO core -0.0031  0.1661    -0.0102     0.2314
+     kfold pi(0n->1r)     LASSO core  0.0474  0.5232    -0.0624     0.7717
+     kfold pi(0r->0n)     LASSO core  0.0000  0.1434     0.0000     0.2003
+     kfold pi(2n->1r)     LASSO core  0.2711  0.5289     0.1556     0.6847
+     kfold pi(0r->2n)     LASSO core -0.0007  0.0546    -0.0030     0.0819
+     kfold pi(0r->1r)     LASSO core -0.0016  0.1643    -0.0241     0.2394
+     kfold pi(0r->1n)     LASSO core -0.0002  0.0770    -0.0005     0.1179
+     kfold pi(1n->1r)     LASSO core  0.3761  0.6504     0.2915     0.8036
+     kfold pi(0r->2u)     LASSO core  0.0313  0.0448     0.0220     0.0552
+     kfold pi(2u->1r)     LASSO core  0.0000  0.6730     0.0000     1.0191
+     kfold        TUW     LASSO core  0.1605  0.1605     0.0919     0.2346
+     kfold     TUWelf     LASSO core  0.2236  0.4319     0.1581     0.5408
+     kfold    Exit 0r     LASSO core -0.0010  0.1651    -0.0034     0.2273
+groupkfold pi(0n->1r) LASSO expanded  0.0404  0.5106    -0.0703     0.7603
+groupkfold pi(0r->0n) LASSO expanded -0.0021  0.1396    -0.0072     0.1995
+groupkfold pi(2n->1r) LASSO expanded  0.2745  0.5877     0.1552     0.7564
+groupkfold pi(0r->2n) LASSO expanded  0.0000  0.0672     0.0000     0.0986
+groupkfold pi(0r->1r) LASSO expanded  0.0011  0.1657    -0.0277     0.2421
+groupkfold pi(0r->1n) LASSO expanded -0.0001  0.0904    -0.0005     0.1330
+groupkfold pi(1n->1r) LASSO expanded  0.3764  0.6980     0.2921     0.8670
+groupkfold pi(0r->2u) LASSO expanded  0.0313  0.0436     0.0220     0.0554
+groupkfold pi(2u->1r) LASSO expanded  0.0000  0.6122     0.0000     1.1084
+groupkfold        TUW LASSO expanded  0.1605  0.1605     0.0919     0.2346
+groupkfold     TUWelf LASSO expanded  0.2217  0.4250     0.1548     0.5429
+groupkfold    Exit 0r LASSO expanded -0.0025  0.1596    -0.0081     0.2246
+     kfold pi(0n->1r) LASSO expanded  0.0474  0.4611    -0.0624     0.6937
+     kfold pi(0r->0n) LASSO expanded  0.0000  0.1247     0.0000     0.1775
+     kfold pi(2n->1r) LASSO expanded  0.2745  0.5471     0.1552     0.6927
+     kfold pi(0r->2n) LASSO expanded  0.0000  0.0585     0.0000     0.0838
+     kfold pi(0r->1r) LASSO expanded  0.0160  0.1634    -0.0132     0.2396
+     kfold pi(0r->1n) LASSO expanded -0.0001  0.0700    -0.0004     0.1074
+     kfold pi(1n->1r) LASSO expanded  0.3765  0.6255     0.2923     0.7720
+     kfold pi(0r->2u) LASSO expanded  0.0313  0.0418     0.0220     0.0520
+     kfold pi(2u->1r) LASSO expanded  0.0000  0.5238     0.0000     0.9053
+     kfold        TUW LASSO expanded  0.1605  0.1605     0.0919     0.2346
+     kfold     TUWelf LASSO expanded  0.2247  0.4097     0.1594     0.5258
+     kfold    Exit 0r LASSO expanded -0.0001  0.1474    -0.0005     0.2099
+  wrote output/table2_B2/table2_B2_results.csv
+  wrote output/table2_B2/table2.tex
+  wrote output/table2_B2/tableB2.tex
+###############################################################################
+# Finished   : 2026-12-25 02:33:14  (runtime 0.0 min)
+###############################################################################

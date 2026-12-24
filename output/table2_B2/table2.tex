@@ -1,0 +1,54 @@
+\begin{table}[p]
+\centering
+\caption{\textsc{Bounds on response probabilities: original earnings partition ($10\times14$ linear program), cross-fitted LASSO}}
+\label{tab:main_completed_lasso}
+
+\begin{minipage}{0.98\linewidth}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.10}
+
+\begin{adjustbox}{width=\linewidth,center}
+\begin{tabular}{@{}lc llcccc@{}}
+\toprule
+\toprule
+\multicolumn{2}{c}{} & \multicolumn{2}{c}{State occupied under} & & & \multicolumn{2}{c}{Completed LP} \\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+\multicolumn{2}{l}{Response type} & AFDC & JF & Symbol & \makecell[c]{Kline \& Tartari\\reported bounds} & \makecell[c]{Without\\covariates} & \makecell[c]{LASSO\\(core)} \\
+\midrule
+\multirow{11.68}{*}{Detailed} & \ldelim\{{11.68}{*} & $0n$ & $1r$ & $\pi_{0n,1r}$ & $[0.055,\,0.620]$ & $[0.047,\,0.589]$ & $[0.047,\,0.535]$ \\
+ &  &  &  &  &  & $(0.000,\,0.906)$ & $(0.000,\,0.798)$ \\
+\addlinespace[0.55em]
+ &  & $1n$ & $1r$ & $\pi_{1n,1r}$ & $[0.382,\,0.987]$ & $[0.377,\,0.957]$ & $[0.376,\,0.709]$ \\
+ &  &  &  &  &  & $(0.293,\,1.000)$ & $(0.291,\,0.890)$ \\
+\addlinespace[0.55em]
+ &  & $2n$ & $1r$ & $\pi_{2n,1r}$ & $[0.280,\,1.000]$ & $[0.274,\,1.000]$ & $[0.274,\,0.563]$ \\
+ &  &  &  &  &  & $(0.155,\,1.000)$ & $(0.155,\,0.743)$ \\
+\addlinespace[0.55em]
+ &  & $0r$ & $2u$ & $\pi_{0r,2u}$ & $[0.031,\,0.051]$ & $[0.031,\,0.051]$ & $[0.031,\,0.045]$ \\
+ &  &  &  &  &  & $(0.022,\,0.061)$ & $(0.022,\,0.057)$ \\
+\addlinespace[0.55em]
+ &  & $2u$ & $1r$ & $\pi_{2u,1r}$ & $[0.000,\,1.000]$ & $[0.000,\,1.000]$ & $[0.000,\,0.672]$ \\
+ &  &  &  &  &  & $(0.000,\,1.000)$ & $(0.000,\,1.000)$ \\
+\addlinespace[1.1em]
+\multirow{6.84}{*}{Composite} & \ldelim\{{6.84}{*} & Not working & Working & $\pi_{0,1+}$ & $[0.167,\,0.167]$ & $[0.160,\,0.160]$ & $[0.160,\,0.160]$ \\
+ &  &  &  &  &  & $(0.092,\,0.235)$ & $(0.092,\,0.235)$ \\
+\addlinespace[0.55em]
+ &  & Off welfare & On welfare & $\pi_{n,p}$ & $[0.231,\,0.445]$ & $[0.225,\,0.430]$ & $[0.221,\,0.433]$ \\
+ &  &  &  &  &  & $(0.160,\,0.544)$ & $(0.153,\,0.549)$ \\
+\addlinespace[0.55em]
+ &  & On welfare, & Off welfare & $\pi_{0r,n}$ & $[0.000,\,0.170]$ & $[0.000,\,0.163]$ & $[0.000,\,0.166]$ \\
+ &  & not working &  &  &  & $(0.000,\,0.239)$ & $(0.000,\,0.231)$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{0.45em}
+
+\noindent
+\parbox{\linewidth}{%
+\scriptsize
+\textit{Notes:} Earnings codes $0,1,2$ denote zero, positive earnings at or below the quarterly poverty cutoff, and earnings above the cutoff; $1+$ denotes positive earnings. $n,r,u,p$ denote nonparticipation, truthful participation, participation with underreporting, and participation irrespective of reporting. Square brackets give estimated lower and upper bounds; parentheses give 95\% confidence intervals; both are clipped to $[0,1]$ when needed. The published benchmarks reproduce Table~5 of \citet{KT}; no intervals are constructed for that external column. The estimates are for the completed program, which adds to the $5 \times 9$ flow-balance equations of Table~\ref{tab:main} one capacity constraint for each of the five source states; the completed program and the source-share denominator are the same in the two estimated columns. The estimates without covariates use the same estimator with a constant first stage and equal the bounds of the completed linear program at the pooled moments; where such a bound equals zero or one, the confidence limit equals the estimate. The LASSO estimates use the core (28) covariates and five-fold cross-fitting by woman; each estimate is the median over $51$ random assignments of the women to five folds, and its confidence limits add to the bootstrap radius the variation of the estimate across fold assignments, adapting the median method of \citet{chernozhukov2016double}. For set-identified rows, the 95\% confidence interval is the union of the lower- and upper-bound confidence intervals, each from the person-clustered \(\operatorname{Exp}(1)\) multiplier bootstrap with 200 draws. The fitted moment vector of a quarter can lie outside the feasible cone $\{A z : z \geq 0\}$ of the completed program, in which case the linear program at the fitted moments is infeasible and no dual vertex is optimal; across fold assignments, the median number of such quarters is $11{,}109$ of 29,662. We replace each such vector by its Euclidean projection onto the cone, add the displacement $\epsilon A \mathbf{1}$ with $\epsilon = 10^{-6}$ to every fitted vector, select the dual vertex that is optimal at the resulting vector, and evaluate it at the original signals of all quarters. Ties among optimal dual vertices are broken by a fixed rule that does not depend on the outcomes. The projection affects only the selection. Every selected vertex is feasible for the dual program, so by weak duality it bounds the value of the linear program from the correct side at every feasible moment vector; and because the cone is convex and contains the true conditional moments, the projection does not increase the Euclidean distance between the fitted and the true conditional moments.
+}
+\end{minipage}
+\end{table}
